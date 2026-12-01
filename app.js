@@ -19,7 +19,7 @@ let currentMsgClass = "";
 let typeInterval = null;
 const TYPE_SPEED = 12;
 let cutsceneInterval = null;
-let currentCallback = null; 
+let currentCallback = null;
 let isCutsceneEnding = false;
 
 let state = {
@@ -33,7 +33,7 @@ const scenarios = [
         cutscene: { bg: "https://placehold.co/1200x800/1e1710/f59e0b?text=1938+Grenstroepen+Sudetenland", date: "September 1938 - Grensgebied Tsjecho-Slowakije", text: "Liefste Maria,\n\nDe spanning is hier om te snijden. De Duitse troepen verzamelen zich vlak aan de grens. Men zegt dat mannen in strakke pakken in München over ons lot beslissen.\n\nHoe kunnen leiders in Londen en Parijs weten wat wij hier voelen? Als zij ons opofferen voor vrede, wie beschermt onze kinderen dan nog?\n\n- Dagboek van een Tsjechische grenswachter" },
         dossier: "[EDUCATIEF DOSSIER: APPEASEMENT]\nHitler eist de uitbreiding van het Duitse Rijk om alle Duitstaligen te verenigen (Heim ins Reich) en leefruimte te creëren (Lebensraum). Hij dreigt met oorlog als hij het Sudetenland (in Tsjecho-Slowakije) niet krijgt.\n\nDe Britse premier Chamberlain wil een gruwelijke oorlog zoals WO1 voorkomen. Hij voert een politiek van 'Appeasement' (verzoening): toegeven aan Hitlers eisen om de vrede te bewaren.",
         briefing: "De leiders van Groot-Brittannië, Frankrijk, Italië en Duitsland ontmoeten elkaar in München. Tsjecho-Slowakije zelf én de Sovjet-Unie (Stalin) zijn niet uitgenodigd.\n\nStalin kijkt met argusogen toe. Hij vreest dat het Westen Hitler bewust naar het Oosten (richting de USSR) stuurt.",
-        decoding: { prompt: "DECODEER DE ONDERHANDELINGSSTRATEGIE ('MUNCHEN'):", codes: ['MUNCHEN'] }, mapInstruction: null,
+        decoding: { prompt: "DECODEER DE ONDERHANDELINGSSTRATEGIE ('MÜNCHEN'):", codes: ['MUNCHEN', 'MÜNCHEN'] }, mapInstruction: null,
         choices: [
             { text: "A: TEKEN VERDRAG VAN MÜNCHEN (Geef Sudetenland aan Hitler)", hiddenEffect: { c: -15, l: 15, m: 10 }, actionCutscene: { title: "VERDRAG VAN MÜNCHEN ONDERTEKEND", desc: "Diplomaten schudden handen in München. Tsjechische grensposten worden ontruimd terwijl Duitse colonnes het Sudetenland binnentrekken...", bg: "https://placehold.co/1200x800/2a1a08/f59e0b?text=Munchen+1938" }, debrief: "Je tekent het verdrag. Chamberlain keert terug met de belofte 'Peace for our time'. De oorlog is uitgesteld (Logistiek +, Moraal +).\n\nHISTORISCHE REALITEIT: Dit is wat er echt gebeurde. Het pact was echter een ramp voor de Cohesie. Stalin concludeerde dat hij het Westen niet kon vertrouwen en tekende een jaar later tot ieders shock een niet-aanvalsverdrag met Hitler (Molotov-Ribbentroppact)." },
             { text: "B: WEIGER EN DREIG MET MILITAIR INGRIJPEN", hiddenEffect: { c: 15, l: -20, m: -20 }, actionCutscene: { title: "MOBILISATIE AFGEKONDIGD", desc: "Troepen worden naar de grenzen gestuurd. Luchtalarmsirenes loeien in Londen en Parijs. Oorlog lijkt onvermijdelijk...", bg: "https://placehold.co/1200x800/3a0808/ef4444?text=Oorlogsdreiging+1938" }, debrief: "Je weigert. Hitler is woedend. Stalin ziet dat je betrouwbaar bent (Cohesie +). Maar onze legers zijn zwak en de Britse en Franse bevolking raakt in paniek (Moraal -, Logistiek -).\n\nHISTORISCHE REALITEIT: Dit gebeurde NIET. Historici debatteren nog steeds of de geallieerden in 1938 een oorlog met Duitsland hadden kunnen winnen. Door de appeasement-politiek kreeg Duitsland de tijd om enorm sterk te worden." }
@@ -58,317 +58,459 @@ const scenarios = [
         decoding: { prompt: "ONTSLEUTEL HET MATERIEEL VERDRAG ('LENDLEASE'):", codes: ['LENDLEASE'] }, mapInstruction: null,
         choices: [
             { text: "STUUR LEND-LEASE MATERIEEL NAAR STALIN", hiddenEffect: { c: 25, l: -15, m: 0 }, actionCutscene: { title: "KONVOOIEN NAAR MURMANSK", desc: "Duizenden Amerikaanse Studebaker-vrachtwagens en tonnen graan worden door ijszeeën naar de havens van de Sovjet-Unie gevaren...", bg: "https://placehold.co/1200x800/1e293b/38bdf8?text=Lend-Lease+Supply" }, debrief: "Britse en Amerikaanse schepen maken de gevaarlijke tocht naar het noorden. Het wantrouwen van Stalin neemt af (Cohesie stijgt), maar dit kost onze eigen legers wapens.\n\nHISTORISCHE REALITEIT: Dit is precies wat de VS deed. Hoewel de USSR de meeste nazi-soldaten versloeg (met enorm bloedvergieten), gebeurde dit voor een aanzienlijk deel op wielen (vrachtwagens en jeeps) geleverd door de Amerikaanse industrie." },
-            { text: "HOUD VOORRADEN ACHTER VOOR EIGEN LEGEROPBOUW", hiddenEffect: { c: -30, l: 20, m: 0 }, debrief: "Je weigert hulp. Stalin voelt zich verraden en moet in de winter voor Moskou vechten met gigantische tekortsituaties. Het bondgenootschap balanceert op de rand van de afgrond (Cohesie -30!).\n\nHISTORISCHE REALITEIT: Dit werd niet gekozen. Als Stalin de wapens niet had gekregen, had de USSR mogelijk een aparte vrede met Duitsland gesloten of de oorlog verloren, waardoor Hitler heel Europa zou beheersen." }
+            { text: "HOUD VOORRADEN ACHTER VOOR EIGEN LEGEROPBOUW", hiddenEffect: { c: -30, l: 20, m: 0 }, actionCutscene: { title: "GEEN HULP VOOR HET OOSTFRONT", desc: "Vrachtwagens en voorraden blijven in Britse en Amerikaanse havens. Het Rode Leger moet zonder geallieerde steun standhouden in de bittere Russische winter...", bg: "https://placehold.co/1200x800/1f2024/ef4444?text=Geen+Lend-Lease+1941" }, debrief: "Je weigert hulp. Stalin voelt zich verraden en moet in de winter voor Moskou vechten met gigantische tekortsituaties. Het bondgenootschap balanceert op de rand van de afgrond (Cohesie -30!).\n\nHISTORISCHE REALITEIT: Dit werd niet gekozen. Als Stalin de wapens niet had gekregen, had de USSR mogelijk een aparte vrede met Duitsland gesloten of de oorlog verloren, waardoor Hitler heel Europa zou beheersen." }
         ]
     },
     {
         year: "1944", title: "HET TWEEDE FRONT & D-DAY", hotspot: "region-france",
-        cutscene: { bg: "https://placehold.co/1200x800/2a2a2a/cccccc?text=1944+Landing+Normandie", date: "6 Juni 1944 - Landingsvaartuig, Het Kanaal", text: "Mijn liefste Emily,\n\nAls je deze brief leest, heb ik de kust waarschijnlijk niet gehaald. De klep van onze landingstender gaat over enkele minuten open.\n\nDe zee is ruw en grijs, de lucht ruikt naar kruitdamp en verbrand metaal. De generaals op de stafkaarten zien alleen pijltekens, maar hier op het strand beslissen wij de vrijheid van Europa.\n\n- Laatste brief van een geallieerde soldaat" },
-        dossier: "[EDUCATIEF DOSSIER: OPERATIE OVERLORD]\nStalin heeft jarenlang aangedrongen op een groot 'Tweede Front' in West-Europa om het Duitse leger te splitsen. Na campagnes in Afrika en Italië is het op 6 juni 1944 zover: D-Day.\n\nDit is de grootste amfibische invasie in de geschiedenis. De geallieerden landen op de stranden van Normandië in bezet Frankrijk, onder leiding van de Amerikaanse generaal Eisenhower.",
-        briefing: "We zijn geland in Frankrijk, maar de Duitse tegenstand is hevig en de havens zijn vernietigd. De logistieke aanvoerlijnen staan onder extreme druk.\n\nDe Britse generaal Montgomery komt met een gewaagd alternatief plan: gebruik parachutisten om de bruggen over de rivieren in Nederland te veroveren, zodat we direct Duitsland in kunnen rijden en de oorlog voor kerst eindigt.",
-        decoding: null, mapInstruction: { text: "MAP VERPLICHT: Klik op 'Duitsland' (Montgomery plan) of 'Frankrijk' (Eisenhower plan)", validTargets: ['region-germany', 'region-france'] },
+        cutscene: { bg: "https://placehold.co/1200x800/0f172a/94a3b8?text=1944+Normandie+Landing", date: "6 juni 1944 - Het Kanaal, voor de kust van Normandië", text: "Beste Sarah,\n\nDe zee is ruw en iedereen in de landingsboot is doodstil. Voor ons liggen de stranden van Normandië, vol bunkers en prikkeldraad.\n\nGeneraal Eisenhower zei dat de ogen van de hele wereld op ons gericht zijn. Vandaag begint de bevrijding van West-Europa.\n\n- Brief van een Amerikaanse infanterist" },
+        dossier: "[EDUCATIEF DOSSIER: OPERATIE OVERLORD]\nNa de Duitse nederlaag bij Stalingrad (1943) rukt het Rode Leger op vanuit het Oosten. Stalin eist al jaren een 'Tweede Front' in West-Europa om de druk te verlichten.\n\nDe VS en Groot-Brittannië bereiden de grootste amfibische invasie uit de geschiedenis voor: Operatie Overlord (D-Day).",
+        briefing: "De weersomstandigheden zijn onzeker en de Duitse Atlantikwall is zwaar verdedigd. Stalin dreigt met een aparte vrede als we nog langer wachten, maar een mislukte landing kost tienduizenden levens.",
+        decoding: { prompt: "BEVESTIG DE INVASIECODE ('OVERLORD'):", codes: ['OVERLORD'] }, mapInstruction: null,
         choices: [
-            { targetId: 'region-germany', text: "OPERATIE MARKET GARDEN (Parachutisten op de bruggen)", hiddenEffect: { c: 0, l: -25, m: 10 }, actionCutscene: { title: "LUCHTARMING IN NEDERLAND", desc: "Duizenden parachutes vullen de lucht boven Eindhoven, Nijmegen en Arnhem. Maar de Duitse Panzermethodes bieden onverwacht hevige tegenstand bij de Rijnbrug...", bg: "https://placehold.co/1200x800/1c281e/4ade80?text=Market+Garden+Arnhem" }, debrief: "Een waanzinnige poging. Duizenden parachutisten landen in Nederland, maar de laatste brug (bij Arnhem) blijkt een brug te ver. De operatie mislukt en kost enorm veel lives en voorraden (Logistiek -25).\n\nHISTORISCHE REALITEIT: Operatie Market Garden mislukte daadwerkelijk. Hierdoor liep de geallieerde opmars vast en werd de noordelijke helft van Nederland geconfronteerd met de verschrikkelijke Hongerwinter van '44-'45." },
-            { targetId: 'region-france', text: "HET BREDE FRONT (Gestaag oprukken door Frankrijk)", hiddenEffect: { c: 5, l: 15, m: 5 }, actionCutscene: { title: "BREED FRONT OPGENOMEN", desc: "Tankkolonnes en infanterie rukken gestaag op over de gehele breedte van het Franse landschap. Aanvoerlijnen worden strak georganiseerd...", bg: "https://placehold.co/1200x800/28221c/f59e0b?text=Broad+Front+Advance" }, debrief: "Je wijst Montgomery's plan af en rukt gestaag en logistiek veilig op in de breedte. Het duurt langer, maar is zekerder.\n\nHISTORISCHE REALITEIT: Eisenhower gaf toe aan de politieke druk van Montgomery en voerde Market Garden uit. Als hij de veilige route had gekozen, was het front waarschijnlijk minder snel opgeschoven in september, maar zonder de dramatische verliezen." }
+            { text: "A: START OPERATIE OVERLORD (Invasie in Normandië)", hiddenEffect: { c: 25, l: -15, m: 15 }, actionCutscene: { title: "D-DAY: LANDING IN NORMANDIË", desc: "Duizenden schepen en vliegtuigen bestormen de Franse kust. Ondanks zware verliezen op Omaha Beach wordt een bruggenhoofd geslagen...", bg: "https://placehold.co/1200x800/1e293b/60a5fa?text=D-Day+1944" }, debrief: "De landing slaagt! West-Europa wordt bevrijd en Stalin is tevreden dat het Tweede Front eindelijk geopend is (Cohesie +25, Moraal +15).\n\nHISTORISCHE REALITEIT: D-Day op 6 juni 1944 was het beslissende keerpunt in West-Europa en zorgde ervoor dat Duitsland vanuit twee kanten werd ingesloten." },
+            { text: "B: STEL DE INVASIE UIT TOT HET NAJAAR", hiddenEffect: { c: -25, l: 15, m: -15 }, actionCutscene: { title: "INVASIE UITGESTELD", desc: "De vloot blijft in de Britse havens liggen. In Moskou groeit de woede over het uitblijven van westerse steun...", bg: "https://placehold.co/1200x800/2a1a08/f59e0b?text=Uitstel+1944" }, debrief: "Door het uitstel raken de manschappen gedemotiveerd en loopt het bondgenootschap met Stalin ernstige schade op (Cohesie -25, Moraal -15).\n\nHISTORISCHE REALITEIT: Dit gebeurde niet. Uitstel had betekent dat het Rode Leger mogelijk heel Duitsland en zelfs delen van West-Europa had veroverd." }
         ]
     },
     {
-        year: "1945", title: "JALTA EN DE KOUDE OORLOG", hotspot: "region-germany",
-        cutscene: { bg: "https://placehold.co/1200x800/301c1c/e0b6b6?text=1945+Puinhopen+Berlijn", date: "April 1945 - Puinhopen van Berlijn", text: "Notities uit het veld:\n\nHiet einde is nabij. De vlaggen worden gehesen op het beschadigde Rijksdaggebouw. We hebben gewonnen, zeggen de kranten.\n\nMaar als ik naar de totale ruïnes kijk, vraag ik me af wat er over is van Europa. En nu kijken de geallieerde generaals alweer argwanend naar de Sovjet-soldaten aan de overkant van de rivier. Is de ene oorlog voorbij, of begint de volgende schaduwoorlog nu al?\n\n- Oorlogsverslaggever" },
-        dossier: "[EDUCATIEF DOSSIER: CONFERENTIE VAN JALTA]\nIn februari 1945 wordt duidelijk dat nazi-Duitsland gaat verliezen. Roosevelt, Churchill en Stalin komen samen in Jalta (Krim).\n\nZe bespreken de toekomst van Europa. Stalin is van plan de Oost-Europese landen die hij bevrijdt (zoals Polen) onder communistische controle te houden als een 'bufferzone'. Het wantrouwen tussen het kapitalistische Westen en de communistische USSR bereikt een kookpunt. Dit is het zaadje voor de Koude Oorlog.",
-        briefing: "Het Duitse leger is gebroken. Zowel de westerse legers als het Rode Leger van Stalin racen naar Berlijn. \n\nWe kunnen doorvechten en vasthouden aan onvoorwaardelijke overgave, of we proberen buiten Stalin om in het geheim vrede te sluiten met restanten van het Duitse opperbevel om Oost-Europa te redden.",
-        decoding: { prompt: "BEVESTIG HET LAATSTE BESLUIT ('BERLIJN' of 'VERRAAD'):", codes: ['BERLIJN', 'VERRAAD'] }, mapInstruction: null,
+        year: "1945", title: "CONFERENTIE VAN JALTA & EINDE IN EUROPA", hotspot: "region-germany",
+        cutscene: { bg: "https://placehold.co/1200x800/1c1917/fbbf24?text=1945+Berlijn+en+Jalta", date: "Februari 1945 - Jalta, Krim", text: "Waarde Collega,\n\nNazi-Duitsland staat op instorten. In Jalta zitten Churchill, Roosevelt en Stalin aan tafel om de wereld na de oorlog te verdelen.\n\nDe gezamenlijke vijand verdwijnt bijna, en daarmee ook de lijm die dit bondgenootschap bij elkaar hield.\n\n- Notitie van een Britse diplomaat" },
+        dossier: "[EDUCATIEF DOSSIER: DE KOUDE OORLOG IN KIEM]\nNu Berlijn omsingeld is, draait alles om de toekomst van Europa: krijgen landen in Oost-Europa (zoals Polen) vrije verkiezingen, of vallen ze onder de invloedssfeer van de Sovjet-Unie?",
+        briefing: "Stalin heeft Oost-Europa bezet met het Rode Leger. Hoe sluiten we de oorlog in Europa af?",
+        decoding: { prompt: "VOER DE EINDCONFERENTIECODE IN ('JALTA' of 'VERRAAD'):", codes: ['JALTA', 'VERRAAD'] }, mapInstruction: null,
         choices: [
-            { text: "A (Code: BERLIJN): VECHT DOOR VOOR ONVOORWAARDELIJKE OVERGAVE", hiddenEffect: { c: 10, l: 0, m: 10 }, actionCutscene: { title: "DE VAL VAN BERLIJN", desc: "Geallieerde en Sovjet-troepen schudden de hand bij de rivier de Elbe. De nazi-vlag valt. De oorlog in Europa is voorbij!", bg: "https://placehold.co/1200x800/102e1c/34d399?text=VE+Day+1945" }, debrief: "De legers ontmoeten elkaar bij de rivier de Elbe. Hitler pleegt zelfmoord in Berlijn en nazi-Duitsland valt. De alliantie houdt lang genoeg stand om te winnen.\n\nHISTORISCHE REALITEIT: Duitsland capituleerde onvoorwaardelijk in mei 1945. Vlak daarna viel de anti-Hitler alliantie uit elkaar. Europa werd door het IJzeren Gordijn in tweeën gesplitst voor de komende 45 jaar." },
-            { text: "B (Code: VERRAAD): SLUIT GEHEIM VREDESPPACT TEGEN STALIN", hiddenEffect: { c: -80, l: 10, m: -20 }, actionCutscene: { title: "DIRECTE ESCALATIE MET DE SOVJET-UNIE", desc: "Troepenbewegingen veranderen van koers. Vuurgevechten breken uit tussen westerse patrouilles en het Rode Leger...", bg: "https://placehold.co/1200x800/450a0a/f87171?text=WW3+Escalation" }, debrief: "Je probeert Stalin buiten spel te zetten. De KGB (Russische geheime dienst) ontdekt dit. Stalin verklaart de westerse geallieerden als vijanden. Een Derde Wereldoorlog breekt direct uit op de puinhopen van Europa.\n\nHISTORISCHE REALITEIT: Dit gebeurde niet, hoewel figuren zoals de Britse premier Churchill in het geheim plannen lieten maken ('Operation Unthinkable') om direct na WO2 de USSR aan te vallen. Dit werd als volstrekt onmogelijk beschouwd." }
+            { text: "A: SLUIT COMPROMIS VAN JALTA (Verdeel Duitsland & belofte vrije verkiezingen)", hiddenEffect: { c: 10, l: 10, m: 15 }, actionCutscene: { title: "OVERWINNING IN EUROPA (VE-DAY)", desc: "Duitsland capituleert op 8 mei 1945. In Londen, Parijs, New York en Moskou vieren miljoenen mensen het einde van de oorlog...", bg: "https://placehold.co/1200x800/064e3b/34d399?text=VE-Day+1945" }, debrief: "De Asmogendheden zijn verslagen! Hoewel Stalin zijn belofte van vrije verkiezingen in Oost-Europa niet nakomt (begin van de Koude Oorlog), is de wereldvrede in West-Europa hersteld.\n\nHISTORISCHE REALITEIT: Dit is wat er gebeurde. Duitsland werd verdeeld in vier bezettingszones en de Verenigde Naties werden opgericht." },
+            { text: "B: VERRAAD BONDGENOOT EN VAL SOVJET-UNIE AAN (Operatie Unthinkable)", hiddenEffect: { c: -80, l: -30, m: -30 }, actionCutscene: { title: "BONDGENOOTSCHAP INGESTORT", desc: "In plaats van vrede breekt direct een nieuwe wereldoorlog uit tussen de oude geallieerden in het hart van Duitsland...", bg: "https://placehold.co/1200x800/450a0a/ef4444?text=Verraad+1945" }, debrief: "Je kiest voor een directe aanval op het Rode Leger. De cohesie stort volledig in (-80) en de uitgeputte bevolking keert zich tegen het opperbevel.\n\nHISTORISCHE REALITEIT: Churchill liet dit plan ('Operation Unthinkable') daadwerkelijk onderzoeken, maar het werd afgewezen omdat het militair onhaalbaar was." }
         ]
     }
 ];
 
-async function initGame() {
-    await loadRealMap();
-    btnSubmitCode.addEventListener('click', checkCodeInput);
-    commandInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkCodeInput(); });
-    btnSkipTyping.addEventListener('click', skipTyping);
-    document.getElementById('btn-skip-cutscene').addEventListener('click', endCutscene);
-    updateMeters();
-    startPhase();
-}
-
-function goToStep(stepNumber) {
+// =========================================
+// INTRO MODAL FUNCTIES (ONBOARDING)
+// =========================================
+function goToStep(step) {
     document.getElementById('modal-step-1').style.display = 'none';
     document.getElementById('modal-step-2').style.display = 'none';
     document.getElementById('modal-step-3').style.display = 'none';
-    document.getElementById('modal-step-' + stepNumber).style.display = 'block';
+    const target = document.getElementById(`modal-step-${step}`);
+    if (target) target.style.display = 'block';
 }
 
 function closeIntroModal() {
-    var overlay = document.getElementById('intro-modal-overlay');
-    if (overlay) {
-        overlay.style.display = 'none';
-    }
+    const overlay = document.getElementById('intro-modal-overlay');
+    if (overlay) overlay.style.display = 'none';
+    startScenario(0);
 }
 
-async function loadRealMap() {
-    const root = document.getElementById('d3-map-root');
-    const svg = d3.select("#d3-map-root").append("svg").attr("viewBox", "0 0 800 800").attr("class", "w-full h-full object-cover");
-    svg.append("rect").attr("width", 800).attr("height", 800).attr("class", "clickable-ocean").attr("data-region", "region-atlantic").on("click", () => handleMapClick("region-atlantic"));
-    const projection = d3.geoMercator().center([15, 52]).scale(1000).translate([400, 400]);
-    const path = d3.geoPath().projection(projection);
-    try {
-        const response = await fetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson");
-        const data = await response.json();
-        document.getElementById('map-loading').style.display = 'none';
-        svg.append("g").selectAll("path").data(data.features).join("path").attr("d", path).attr("class", d => {
-                const r = getRegionId(d.properties.name);
-                return r !== "region-neutral" ? "map-region" : "map-region-neutral";
-            }).attr("data-region", d => getRegionId(d.properties.name)).style("stroke", "#334155").style("stroke-width", "1").on("click", (event, d) => {
-                const regionId = getRegionId(d.properties.name);
-                if(regionId !== "region-neutral") handleMapClick(regionId);
-            });
-       
-        const labels = [
-            { name: "UK", coords: [-2, 53.5], color: "#f8fafc" }, { name: "FRANKRIJK", coords: [2, 47], color: "#f8fafc" },
-            { name: "DUITSLAND", coords: [10, 51.5], color: "#ef4444" }, { name: "ITALIË", coords: [12.5, 42.5], color: "#f59e0b" },
-            { name: "USSR", coords: [35, 55], color: "#f8fafc" }, { name: "ATLANTISCHE OCEAAN", coords: [-15, 45], color: "#64748b" }
-        ];
-        svg.append("g").selectAll("text").data(labels).enter().append("text").attr("x", d => projection(d.coords)[0]).attr("y", d => projection(d.coords)[1])
-            .attr("text-anchor", "middle").attr("fill", d => d.color).attr("font-size", d => d.name === "USSR" ? "24px" : (d.name === "ATLANTISCHE OCEAAN" ? "12px" : "14px"))
-            .attr("font-weight", "bold").style("pointer-events", "none").style("opacity", d => d.name === "ATLANTISCHE OCEAAN" ? "0.4" : "0.9")
-            .attr("class", "font-mono-military tracking-wider").text(d => d.name);
-        regions = document.querySelectorAll('.map-region, .clickable-ocean');
-    } catch (error) {
-        console.error("Map error", error);
-        root.innerHTML = '<div class="flex items-center justify-center h-full text-rose-500">Fout bij laden satellietdata.</div>';
-    }
-}
-
-function getRegionId(countryName) {
-    const map = {
-        "England": "region-uk", "United Kingdom": "region-uk", "Ireland": "region-uk", "France": "region-france", "Belgium": "region-france", "Netherlands": "region-france", "Luxembourg": "region-france",
-        "Germany": "region-germany", "Austria": "region-germany", "Poland": "region-germany", "Czech Republic": "region-germany", "Slovakia": "region-germany", "Hungary": "region-germany", "Romania": "region-germany",
-        "Italy": "region-italy", "Albania": "region-italy", "Greece": "region-italy", "Russia": "region-ussr", "Ukraine": "region-ussr", "Belarus": "region-ussr", "Lithuania": "region-ussr", "Latvia": "region-ussr", "Estonia": "region-ussr", "Moldova": "region-ussr"
-    };
-    return map[countryName] || "region-neutral";
-}
-
+// =========================================
+// METERS & STATUS UPDATES
+// =========================================
 function updateMeters() {
-    state.cohesion = Math.max(0, Math.min(100, state.cohesion)); state.logistics = Math.max(0, Math.min(100, state.logistics)); state.morale = Math.max(0, Math.min(100, state.morale));
-    document.getElementById('meter-cohesion').style.width = state.cohesion + '%'; document.getElementById('meter-logistics').style.width = state.logistics + '%'; document.getElementById('meter-morale').style.width = state.morale + '%';
-    document.getElementById('val-cohesion').innerText = state.cohesion + '%'; document.getElementById('val-logistics').innerText = state.logistics + '%'; document.getElementById('val-morale').innerText = state.morale + '%';
+    state.cohesion = Math.max(0, Math.min(100, state.cohesion));
+    state.logistics = Math.max(0, Math.min(100, state.logistics));
+    state.morale = Math.max(0, Math.min(100, state.morale));
+
+    document.getElementById('val-cohesion').textContent = `${state.cohesion}%`;
+    document.getElementById('meter-cohesion').style.width = `${state.cohesion}%`;
+
+    document.getElementById('val-logistics').textContent = `${state.logistics}%`;
+    document.getElementById('meter-logistics').style.width = `${state.logistics}%`;
+
+    document.getElementById('val-morale').textContent = `${state.morale}%`;
+    document.getElementById('meter-morale').style.width = `${state.morale}%`;
 }
 
-function printLine(text, msgClass = "msg-intel", clear = false, callback = null) {
-    if (clear) terminalContent.innerHTML = '';
-    if (typeInterval) clearInterval(typeInterval);
+// =========================================
+// TERMINAL TYPEMACHINE EFFECT
+// =========================================
+function typeMessage(text, msgClass = 'msg-intel', callback = null) {
+    clearInterval(typeInterval);
+    isTyping = true;
     currentFullText = text;
     currentMsgClass = msgClass;
-    
-    currentCallback = callback;
-   
-    const p = document.createElement('div');
-    p.className = `whitespace-pre-wrap ${msgClass}`;
-    terminalContent.appendChild(p);
-    let index = 0;
-    isTyping = true;
     btnSkipTyping.classList.remove('hidden');
-    
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `${msgClass} whitespace-pre-wrap`;
+    terminalContent.appendChild(msgDiv);
+
+    let index = 0;
     typeInterval = setInterval(() => {
         if (index < text.length) {
-            p.textContent += text.charAt(index);
+            msgDiv.textContent += text.charAt(index);
             index++;
             terminalContent.scrollTop = terminalContent.scrollHeight;
         } else {
-            finishTyping();
+            finishTyping(msgDiv, callback);
         }
     }, TYPE_SPEED);
+
+    btnSkipTyping.onclick = () => finishTyping(msgDiv, callback);
 }
 
-function skipTyping() {
-    if (!isTyping) return;
-    const lastChild = terminalContent.lastElementChild;
-    if (lastChild) lastChild.textContent = currentFullText;
-    finishTyping();
-}
-
-function finishTyping() {
+function finishTyping(msgDiv, callback) {
     clearInterval(typeInterval);
+    msgDiv.textContent = currentFullText;
     isTyping = false;
     btnSkipTyping.classList.add('hidden');
     terminalContent.scrollTop = terminalContent.scrollHeight;
-    
-    let cb = currentCallback;
-    currentCallback = null;
-    if (cb) {
-        cb();
-    }
+    if (callback) callback();
 }
 
-function startPhase() {
-    if (state.currentScenario >= scenarios.length) { checkWinLoss(true); return; }
-    const scenario = scenarios[state.currentScenario];
-    yearDisplay.innerText = scenario.year;
-    state.phase = 'recon';
-    clearMapSelection();
-    const hotspotRegions = document.querySelectorAll(`[data-region="${scenario.hotspot}"]`);
-    hotspotRegions.forEach(r => r.classList.add('hotspot'));
-    mapBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-16');
-    mapBanner.textContent = "NIEUWE INLICHTINGEN! Klik op de knipperende rode regio op de kaart.";
-    mapStatus.textContent = "VERKENNING VEREIST";
-    mapStatus.className = "text-xs font-mono-military text-rose-500 font-bold animate-pulse";
-    mapInstructionText.textContent = `Doelwit: Analyseer regio voor historische context in ${scenario.year}.`;
-    printLine(`\n=== INKOMEND RAPPORT [JAAR ${scenario.year}]: ${scenario.title} ===\nOntvangen signalen uit vijandelijk gebied. Voer verkenning uit via de tactische kaart om het volledige historische dossier te openen.`, "msg-alert", true);
-}
+// =========================================
+// VELDPOST BRIEF CUTSCENE
+// =========================================
+function showCutscene(cutsceneData, onComplete) {
+    const overlay = document.getElementById('cutscene-overlay');
+    const visual = document.getElementById('cutscene-visual');
+    const dateEl = document.getElementById('cutscene-date');
+    const textEl = document.getElementById('cutscene-text');
+    const skipBtn = document.getElementById('btn-skip-cutscene');
 
-function showDossierAndBriefing() {
-    const scenario = scenarios[state.currentScenario];
-    
-    printLine(scenario.dossier, "msg-dossier", false, () => {
+    currentCallback = onComplete;
+    isCutsceneEnding = false;
+
+    visual.style.backgroundImage = `url('${cutsceneData.bg}')`;
+    dateEl.textContent = cutsceneData.date;
+    textEl.textContent = "";
+
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    setTimeout(() => overlay.classList.remove('opacity-0'), 20);
+
+    clearInterval(cutsceneInterval);
+    let i = 0;
+    let letterFinished = false;
+
+    cutsceneInterval = setInterval(() => {
+        if (i < cutsceneData.text.length) {
+            textEl.textContent += cutsceneData.text.charAt(i);
+            i++;
+        } else {
+            clearInterval(cutsceneInterval);
+            letterFinished = true;
+        }
+    }, 18);
+
+    skipBtn.onclick = () => {
+        if (!letterFinished) {
+            clearInterval(cutsceneInterval);
+            textEl.textContent = cutsceneData.text;
+            letterFinished = true;
+            return;
+        }
+        if (isCutsceneEnding) return;
+        isCutsceneEnding = true;
+
+        overlay.classList.add('opacity-0');
         setTimeout(() => {
-            printLine("\n[COMMANDO BRIEFING]\n" + scenario.briefing, "msg-intel", false, () => {
-                btnContinue.classList.remove('hidden');
-                btnContinueText.innerText = "BEGRIJPEN & ACTIE ONDERNEMEN";
-                btnContinue.onclick = () => {
-                    btnContinue.classList.add('hidden');
-                    state.phase = scenario.decoding ? 'decoding' : (scenario.mapInstruction ? 'mapping' : 'choosing');
-                    setupActionPhase();
-                };
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            if (currentCallback) currentCallback();
+        }, 500);
+    };
+}
+
+// =========================================
+// ACTIE CUTSCENE (GEVOLGEN VAN KEUZE)
+// =========================================
+function playActionCutscene(actionData, callback) {
+    const data = actionData || {
+        title: "OORLOGSHANDELING",
+        desc: "Bevelen worden uitgevoerd aan het front...",
+        bg: "https://placehold.co/1200x800/1e293b/f59e0b?text=Oorlogshandeling"
+    };
+
+    const overlay = document.getElementById('action-cutscene-overlay');
+    const bgEl = document.getElementById('action-cutscene-bg');
+    const titleEl = document.getElementById('action-cutscene-title');
+    const descEl = document.getElementById('action-cutscene-desc');
+    const progressEl = document.getElementById('action-progress');
+
+    bgEl.style.backgroundImage = `url('${data.bg}')`;
+    titleEl.textContent = data.title;
+    descEl.textContent = data.desc;
+    progressEl.style.width = '0%';
+
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        progressEl.style.width = '100%';
+    }, 30);
+
+    setTimeout(() => {
+        overlay.classList.add('opacity-0');
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            if (callback) callback();
+        }, 450);
+    }, 3100);
+}
+
+// =========================================
+// SCENARIO FLOW & INTERACTIES
+// =========================================
+function startScenario(index) {
+    state.currentScenario = index;
+    state.phase = 'briefing';
+    const scenario = scenarios[index];
+
+    yearDisplay.textContent = scenario.year;
+    terminalContent.innerHTML = '';
+    inputArea.classList.add('hidden');
+    choiceArea.classList.add('hidden');
+    btnContinue.classList.add('hidden');
+    hideMapBanner();
+    setMapHotspot(scenario.hotspot);
+
+    showCutscene(scenario.cutscene, () => {
+        typeMessage(`=== ${scenario.year}: ${scenario.title} ===`, 'msg-alert', () => {
+            typeMessage(scenario.dossier, 'msg-dossier', () => {
+                typeMessage(scenario.briefing, 'msg-intel', () => {
+                    btnContinueText.textContent = "BEGRIJPEN & VERDER";
+                    btnContinue.classList.remove('hidden');
+                    btnContinue.onclick = () => {
+                        btnContinue.classList.add('hidden');
+                        proceedToAction(scenario);
+                    };
+                });
             });
-        }, 400);
+        });
     });
 }
 
-function setupActionPhase() {
-    const scenario = scenarios[state.currentScenario];
-    if (state.phase === 'decoding') {
-        printLine("\n[BEVEILIGDE LOKALE COMMUNICATIE]\n" + scenario.decoding.prompt, "msg-alert", false, () => {
-            inputArea.classList.remove('hidden'); commandInput.value = ""; quickChipsContainer.innerHTML = '<span class="text-xs text-slate-500">Snelcode (educatie modus):</span>';
-            scenario.decoding.codes.forEach(code => {
-                const chip = document.createElement('button'); chip.className = 'bg-slate-800 hover:bg-amber-600 text-amber-400 hover:text-white border border-amber-600/50 font-mono-military text-xs px-3 py-1 rounded transition';
-                chip.innerText = code; chip.onclick = () => { commandInput.value = code; checkCodeInput(); }; quickChipsContainer.appendChild(chip);
-            });
-            setTimeout(() => commandInput.focus(), 100);
+function proceedToAction(scenario) {
+    if (scenario.decoding) {
+        state.phase = 'decoding';
+        inputArea.classList.remove('hidden');
+        document.getElementById('input-prompt-label').textContent = scenario.decoding.prompt;
+        commandInput.value = '';
+        commandInput.focus();
+
+        quickChipsContainer.innerHTML = '<span class="text-xs text-slate-500">Ontcijferde codes:</span>';
+        scenario.decoding.codes.forEach(code => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'text-xs bg-slate-800 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 px-2.5 py-1 rounded font-mono-military transition cursor-pointer';
+            chip.textContent = code;
+            chip.onclick = () => {
+                commandInput.value = code;
+                checkCodeInput();
+            };
+            quickChipsContainer.appendChild(chip);
         });
-    } else if (state.phase === 'mapping') {
-        mapBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-16'); mapBanner.textContent = scenario.mapInstruction.text;
-        mapStatus.textContent = "ACTIE VEREIST OP KAART"; mapStatus.className = "text-xs font-mono-military text-blue-400 font-bold animate-pulse";
-        mapInstructionText.textContent = "Jouw strategische keuze vereist een locatieaanduiding.";
-        regions.forEach(r => { const regionAttr = r.getAttribute('data-region'); if (regionAttr && scenario.mapInstruction.validTargets.includes(regionAttr)) { r.classList.add('active-target'); } });
-        printLine("\nWACHTEN OP LOCATIE-SELECTIE VIA DE KAART (LINKS)...", "msg-intel", false);
-    } else if (state.phase === 'choosing') {
-        printLine("\n[STRATEGISCH DILEMMA] Wat is uw bevel, Commandant?", "msg-intel", false, () => {
-            choiceArea.innerHTML = ''; choiceArea.classList.remove('hidden');
-            scenario.choices.forEach(choice => {
-                const btn = document.createElement('button'); btn.className = 'w-full text-left bg-slate-800 border-2 border-slate-700 hover:border-amber-500 hover:bg-slate-700 p-4 rounded-lg text-sm font-semibold transition text-slate-100 flex items-center justify-between group';
-                btn.innerHTML = `<span>${choice.text}</span><svg class="w-5 h-5 text-slate-500 group-hover:text-amber-400 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
-                btn.onclick = () => triggerActionCutscene(choice); choiceArea.appendChild(btn);
-            });
-        });
+    } else if (scenario.mapInstruction) {
+        state.phase = 'map-select';
+        showMapBanner(scenario.mapInstruction.text);
+        setMapTargets(scenario.mapInstruction.validTargets);
+        mapStatus.textContent = "DOELWIT VEREIST";
+        mapInstructionText.textContent = scenario.mapInstruction.text;
+    } else {
+        showChoices(scenario);
     }
 }
 
 function checkCodeInput() {
+    if (isTyping || state.phase !== 'decoding') return;
+    const scenario = scenarios[state.currentScenario];
+    const entered = commandInput.value.trim().toUpperCase();
+
+    if (!entered || !scenario.decoding.codes.includes(entered)) {
+        typeMessage(`[FOUTIEVE CODE] '${entered || 'LEEG'}' wordt niet herkend door Enigma. Probeer opnieuw.`, 'msg-alert');
+        return;
+    }
+
+    inputArea.classList.add('hidden');
+    typeMessage(`[CODE BEVESTIGD: ${entered}] Verbinding met hoofdkwartier tot stand gebracht.`, 'msg-success', () => {
+        showChoices(scenario);
+    });
+}
+
+btnSubmitCode.addEventListener('click', checkCodeInput);
+commandInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') checkCodeInput();
+});
+
+function showChoices(scenario, filterTargetId = null) {
+    state.phase = 'choice';
+    choiceArea.innerHTML = '';
+    choiceArea.classList.remove('hidden');
+
+    scenario.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        const isHighlighted = filterTargetId && choice.targetId === filterTargetId;
+        btn.className = `w-full text-left p-3.5 rounded-xl border transition font-mono-military text-xs md:text-sm cursor-pointer ${
+            isHighlighted
+                ? 'bg-blue-900/50 border-blue-400 text-white shadow-lg'
+                : 'bg-slate-800/90 hover:bg-slate-700 border-slate-600 text-slate-100'
+        }`;
+        btn.textContent = choice.text;
+        btn.onclick = () => selectChoice(choice);
+        choiceArea.appendChild(btn);
+    });
+}
+
+function selectChoice(choice) {
     if (isTyping) return;
-    const scenario = scenarios[state.currentScenario]; const val = commandInput.value.trim().toUpperCase();
-    if (scenario.decoding && scenario.decoding.codes.includes(val)) {
-        inputArea.classList.add('hidden'); printLine(`\n[CODE GEACCEPTEERD: '${val}']\nOntsleuteling succesvol.`, "msg-success", false, () => { setTimeout(() => { state.phase = scenario.mapInstruction ? 'mapping' : 'choosing'; setupActionPhase(); }, 400); });
-    } else { printLine(`\n[FOUTIEVE CODE] Typ exact de gevraagde term om het dossier of bevel te bevestigen.`, "msg-alert", false); }
+    choiceArea.classList.add('hidden');
+    hideMapBanner();
+    clearMapHighlights();
+
+    playActionCutscene(choice.actionCutscene, () => {
+        state.cohesion += choice.hiddenEffect.c;
+        state.logistics += choice.hiddenEffect.l;
+        state.morale += choice.hiddenEffect.m;
+        updateMeters();
+
+        typeMessage(choice.debrief, 'msg-history', () => {
+            if (state.cohesion <= 0 || state.logistics <= 0 || state.morale <= 0) {
+                typeMessage("\n[KRITIEKE MISLUKKING] Een van de pijlers van het Geallieerd Opperbevel is op 0% beland. Het bondgenootschap is ingestort!", 'msg-alert', () => {
+                    showRestartButton();
+                });
+                return;
+            }
+
+            if (state.currentScenario < scenarios.length - 1) {
+                btnContinueText.textContent = `DOORGAAN NAAR ${scenarios[state.currentScenario + 1].year}`;
+                btnContinue.classList.remove('hidden');
+                btnContinue.onclick = () => {
+                    btnContinue.classList.add('hidden');
+                    startScenario(state.currentScenario + 1);
+                };
+            } else {
+                typeMessage(`\n=== EINDE VAN DE CAMPAGNE (1938 - 1945) ===\nEindstand — Cohesie: ${state.cohesion}% | Logistiek: ${state.logistics}% | Moraal: ${state.morale}%\nDe Asmogendheden zijn gestopt!`, 'msg-success', () => {
+                    showRestartButton();
+                });
+            }
+        });
+    });
+}
+
+function showRestartButton() {
+    btnContinueText.textContent = "CAMPAGNE OPNIEUW STARTEN";
+    btnContinue.classList.remove('hidden');
+    btnContinue.onclick = () => {
+        state = { cohesion: 50, logistics: 50, morale: 50, currentScenario: 0, phase: 'briefing' };
+        updateMeters();
+        btnContinue.classList.add('hidden');
+        startScenario(0);
+    };
+}
+
+// =========================================
+// D3 EUROPA KAART & INTERACTIE
+// =========================================
+function showMapBanner(text) {
+    mapBanner.textContent = text;
+    mapBanner.classList.remove('translate-y-16', 'opacity-0');
+}
+
+function hideMapBanner() {
+    mapBanner.classList.add('translate-y-16', 'opacity-0');
+    mapStatus.textContent = "STANDBY";
+    mapInstructionText.textContent = "Wacht op instructies van de inlichtingendienst.";
+}
+
+function clearMapHighlights() {
+    d3.selectAll('.map-region, .clickable-ocean')
+        .classed('hotspot', false)
+        .classed('active-target', false);
+}
+
+function setMapHotspot(regionId) {
+    clearMapHighlights();
+    if (regionId) {
+        d3.select(`#${regionId}`).classed('hotspot', true);
+    }
+}
+
+function setMapTargets(targetIds) {
+    clearMapHighlights();
+    targetIds.forEach(id => {
+        d3.select(`#${id}`).classed('active-target', true);
+    });
 }
 
 function handleMapClick(regionId) {
     if (isTyping) return;
-    
     const scenario = scenarios[state.currentScenario];
-    if (state.phase === 'recon' && regionId === scenario.hotspot) { 
-        state.phase = 'transition';
-        clearMapSelection(); 
-        printLine(`\n[LOCATIE BEVESTIGD] Onderscheppen van veldcommunicatie...`, "msg-success", false, playCutscene); 
-        return; 
-    }
-    if (state.phase === 'mapping' && scenario.mapInstruction && scenario.mapInstruction.validTargets.includes(regionId)) { 
-        const choice = scenario.choices.find(c => c.targetId === regionId); 
-        if (choice) { 
-            state.phase = 'transition';
-            clearMapSelection(); 
-            triggerActionCutscene(choice); 
-        } 
-        return; 
-    }
-}
 
-function playCutscene() {
-    const scenario = scenarios[state.currentScenario]; const overlay = document.getElementById('cutscene-overlay'); const visual = document.getElementById('cutscene-visual'); const dateEl = document.getElementById('cutscene-date'); const textEl = document.getElementById('cutscene-text');
-    visual.style.backgroundImage = `url('${scenario.cutscene.bg}')`; dateEl.innerText = scenario.cutscene.date; textEl.textContent = "";
-    overlay.classList.remove('hidden'); overlay.classList.add('flex'); setTimeout(() => { overlay.classList.remove('opacity-0'); overlay.classList.add('opacity-100'); }, 50);
-    let i = 0; const letter = scenario.cutscene.text; clearInterval(cutsceneInterval);
-    setTimeout(() => { cutsceneInterval = setInterval(() => { if (i < letter.length) { textEl.textContent += letter.charAt(i); i++; } else { clearInterval(cutsceneInterval); } }, 25); }, 400);
-}
-
-function endCutscene() {
-    if (isCutsceneEnding) return;
-    isCutsceneEnding = true;
-    
-    const overlay = document.getElementById('cutscene-overlay'); clearInterval(cutsceneInterval); overlay.classList.remove('opacity-100'); overlay.classList.add('opacity-0');
-    setTimeout(() => { 
-        overlay.classList.add('hidden'); 
-        overlay.classList.remove('flex'); 
-        showDossierAndBriefing(); 
-        isCutsceneEnding = false;
-    }, 500);
-}
-
-function triggerActionCutscene(choice) {
-    choiceArea.classList.add('hidden'); inputArea.classList.add('hidden');
-    const actionOverlay = document.getElementById('action-cutscene-overlay'); const actionBg = document.getElementById('action-cutscene-bg'); const actionTitle = document.getElementById('action-cutscene-title'); const actionDesc = document.getElementById('action-cutscene-desc'); const progressBar = document.getElementById('action-progress');
-    if (choice.actionCutscene) { actionBg.style.backgroundImage = `url('${choice.actionCutscene.bg}')`; actionTitle.innerText = choice.actionCutscene.title; actionDesc.innerText = choice.actionCutscene.desc; } else { actionBg.style.backgroundImage = `url('https://placehold.co/1200x800/1e293b/ef4444?text=Oorlogshandeling')`; actionTitle.innerText = "BEVEL WORDT UITGEVOERD"; actionDesc.innerText = "Aanvalsvleugels en troepenopstellingen worden in beweging gezet..."; }
-    progressBar.style.width = '0%'; actionOverlay.classList.remove('hidden'); actionOverlay.classList.add('flex');
-    setTimeout(() => { actionOverlay.classList.remove('opacity-0'); actionOverlay.classList.add('opacity-100'); progressBar.style.width = '100%'; }, 50);
-    setTimeout(() => { actionOverlay.classList.remove('opacity-100'); actionOverlay.classList.add('opacity-0'); setTimeout(() => { actionOverlay.classList.add('hidden'); actionOverlay.classList.remove('flex'); processChoice(choice); }, 500); }, 3000);
-}
-
-function clearMapSelection() {
-    mapBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-16'); mapStatus.textContent = "STANDBY"; mapStatus.className = "text-xs font-mono-military text-slate-500"; mapInstructionText.textContent = "Wacht op instructies van de inlichtingendienst.";
-    if (regions) { regions.forEach(r => { r.classList.remove('active-target', 'hotspot'); }); }
-}
-
-function processChoice(choice) {
-    state.cohesion += choice.hiddenEffect.c; state.logistics += choice.hiddenEffect.l; state.morale += choice.hiddenEffect.m; updateMeters();
-    const parts = choice.debrief.split("HISTORISCHE REALITEIT:"); const consequence = parts[0]; const history = "HISTORISCHE REALITEIT:" + (parts[1] || "");
-    
-    printLine("\n=== GEALLIEERDE GEVOLGEN ===\n" + consequence, "msg-intel", true, () => {
-        setTimeout(() => {
-            printLine("\n" + history, "msg-history", false, () => {
-                btnContinue.classList.remove('hidden');
-                btnContinueText.innerText = "VOLGENDE HISTORISCHE FASE NAAR " + (scenarios[state.currentScenario + 1] ? scenarios[state.currentScenario + 1].year : "HET EINDE");
-                btnContinue.onclick = () => {
-                    btnContinue.classList.add('hidden');
-                    if (!checkWinLoss(false)) {
-                        state.currentScenario++;
-                        startPhase();
-                    }
-                };
+    if (state.phase === 'map-select' && scenario.mapInstruction) {
+        if (scenario.mapInstruction.validTargets.includes(regionId)) {
+            hideMapBanner();
+            clearMapHighlights();
+            typeMessage(`[REGIO GESELECTEERD: ${regionId.replace('region-', '').toUpperCase()}] Kies nu je operationele bevel.`, 'msg-success', () => {
+                showChoices(scenario, regionId);
             });
-        }, 400);
-    });
+        } else {
+            typeMessage(`[KAART] Deze regio is momenteel geen geldig operatiedoel. ${scenario.mapInstruction.text}`, 'msg-alert');
+        }
+    }
 }
 
-function checkWinLoss(isEndOfGame) {
-    let gameOver = false; let title = "", reason = "";
-    if (state.cohesion <= 0) { gameOver = true; title = "COHESIE GEBROKEN (0%)"; reason = "De Sovjet-Unie voelt zich verraden en sluit een nieuwe overeenkomst met nazi-Duitsland. De Westerse geallieerden worden van het vasteland verdreven."; }
-    else if (state.logistics <= 0) { gameOver = true; title = "LOGISTIEKE INEENSTORTING (0%)"; reason = "Uw legers zijn door munitie, brandstof en voedsel heen. Het offensief komt tot stilstand en de as-mogendheden nemen de controle terug."; }
-    else if (state.morale <= 0) { gameOver = true; title = "THUISFRONT IN OPSTAND (0%)"; reason = "Het publiek accepteert de zinloze verliezen en ontberingen niet meer. Politieke revoluties dwingen u om vrede te sluiten met Hitler."; }
-    else if (state.cohesion >= 100) { gameOver = true; title = "KOUDE OORLOG GEËSCALEERD (100%)"; reason = "U heeft volledig toegegeven aan Stalin om de vrede te bewaren, waardoor de USSR direct na de oorlog ongeremd West-Europa binnentrekt."; }
-    
-    if (gameOver) {
-        printLine(`\n====================================\nGAME OVER: ${title}\n====================================\n${reason}\n\nHistorische lessen vereisen inzicht en balans. Probeer het opnieuw.`, "msg-alert", true, () => {
-            btnContinue.classList.remove('hidden'); btnContinueText.innerText = "SIMULATIE OPNIEUW STARTEN"; btnContinue.onclick = () => location.reload();
-        });
-        return true;
+async function loadRealMap() {
+    const container = document.getElementById('d3-map-root');
+    const width = container.clientWidth || 500;
+    const height = container.clientHeight || 400;
+
+    const countryIdMap = {
+        'Germany': 'region-germany',
+        'France': 'region-france',
+        'United Kingdom': 'region-uk',
+        'England': 'region-uk',
+        'Russia': 'region-ussr',
+        'Italy': 'region-italy',
+        'Poland': 'region-poland'
+    };
+
+    try {
+        const res = await fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson');
+        const geoData = await res.json();
+
+        container.innerHTML = '';
+        const svg = d3.select('#d3-map-root')
+            .append('svg')
+            .attr('viewBox', `0 0 ${width} ${height}`)
+            .attr('class', 'w-full h-full');
+
+        // Klikbare Atlantische Oceaan achtergrond
+        svg.append('rect')
+            .attr('id', 'region-atlantic')
+            .attr('width', width)
+            .attr('height', height)
+            .attr('class', 'clickable-ocean')
+            .on('click', () => handleMapClick('region-atlantic'));
+
+        const projection = d3.geoMercator()
+            .center([15, 52])
+            .scale(width * 0.85)
+            .translate([width / 2, height / 2]);
+
+        const pathGenerator = d3.geoPath().projection(projection);
+
+        svg.selectAll('path')
+            .data(geoData.features)
+            .enter()
+            .append('path')
+            .attr('d', pathGenerator)
+            .attr('id', d => countryIdMap[d.properties.name] || `region-${d.id}`)
+            .attr('class', d => countryIdMap[d.properties.name] ? 'map-region' : 'map-region-neutral')
+            .attr('stroke', '#334155')
+            .attr('stroke-width', 0.7)
+            .on('click', function(event, d) {
+                const mappedId = countryIdMap[d.properties.name];
+                if (mappedId) handleMapClick(mappedId);
+            });
+
+        regions = Object.values(countryIdMap);
+    } catch (err) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-rose-400 font-mono-military">Kaartdata kon niet worden geladen. Controleer je internetverbinding.</div>`;
     }
-    if (isEndOfGame) {
-        printLine(`\n====================================\nVICTORY IN EUROPE (V-E DAY)\n====================================\n\nMei 1945. Duitsland capituleert. U heeft in deze simulatie met succes de logistiek, de politiek en de bevolking in balans weten te houden in de moeilijkste jaren uit de menselijke geschiedenis.\n\nEINDSTATUS:\n- Cohesie: ${state.cohesion}%\n- Logistiek: ${state.logistics}%\n- Moraal: ${state.morale}%\n\nGefeliciteerd met het voltooien van deze strategische geschiedenisles!`, "msg-success", true);
-        return true;
-    }
-    return false;
 }
-window.onload = initGame;
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateMeters();
+    loadRealMap();
+});
