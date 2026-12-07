@@ -18,8 +18,9 @@ Verder zijn jullie echt op de goede weg. Veel succes met het verder uitwerken va
 - [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 
 ## Zo gebruik je het
-1. [Waar begin je?]
-2. [Wat doe je en wat zie je daarna?]
+1. Je start op de launchpagina van Steam education. Na het toevoegen van de game in de winkelwagen, klik je op _spelen_. Daarna start de game en ontdek je de geschiedenis van de Tweede Wereldoorlog door middel van een leuke educatieve game. 
+2. Aan het begin van elk scenario komt een brief binnen die komt van een burger, zodat de speler een inzicht krijgt in het leven van hen. Daarna volgt een stuk tekst over de gebeurtenis en daarna kan de speler een keuze maken tussen twee opties. De keuze van de speler heeft invloed op de status van de drie statusbalken bovenin het scherm. Na het maken van de keuze wordt het gevolg uitgeschreven en daaronder krijgt de speler uitleg over wat er daadwerkelijk gebeurde.
+Bij te vaak foute keuzes stopt het spel.
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
