@@ -15,7 +15,7 @@ Verder zijn jullie echt op de goede weg. Veel succes met het verder uitwerken va
 - [D) Klantvraag en ontwerp](https://github.com/PolskiKarolek1/Choices-of-War/issues/11)
 - [E) Bouw en eerste tests](https://github.com/PolskiKarolek1/Choices-of-War/issues/12)
 - [I) Verbetering en hertests](https://github.com/PolskiKarolek1/Choices-of-War/issues/13)
-- [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
+- [M) Uitleg en samenwerking](https://github.com/PolskiKarolek1/Choices-of-War/issues/14)
 
 ## Zo gebruik je het
 1. Je start op de launchpagina van Steam education. Na het toevoegen van de game in de winkelwagen, klik je op _spelen_. Daarna start de game en ontdek je de geschiedenis van de Tweede Wereldoorlog door middel van een leuke educatieve game. 
